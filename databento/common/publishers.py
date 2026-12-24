@@ -227,6 +227,7 @@ class Venue(StrEnum):
     XHKG = "XHKG"
     XHKF = "XHKF"
     XLON = "XLON"
+    FMXX = "FMXX"
 
     @classmethod
     def from_int(cls, value: int) -> Venue:
@@ -383,6 +384,8 @@ class Venue(StrEnum):
             return Venue.XHKF
         if value == 75:
             return Venue.XLON
+        if value == 76:
+            return Venue.FMXX
         raise ValueError(f"Integer value {value} does not correspond with any Venue variant")
 
     def to_int(self) -> int:
@@ -539,6 +542,8 @@ class Venue(StrEnum):
             return 74
         if self == Venue.XLON:
             return 75
+        if self == Venue.FMXX:
+            return 76
         raise ValueError("Invalid Venue")
 
     @property
@@ -696,6 +701,8 @@ class Venue(StrEnum):
             return "Hong Kong Futures Exchange (Unreleased)"
         if self == Venue.XLON:
             return "London Stock Exchange (Unreleased)"
+        if self == Venue.FMXX:
+            return "FMX Futures Exchange (Unreleased)"
         raise ValueError("Unexpected Venue value")
 
 
@@ -862,6 +869,7 @@ class Dataset(StrEnum):
     XHKG_OMDC = "XHKG.OMDC"
     XHKF_OMDD = "XHKF.OMDD"
     XLON_GTP = "XLON.GTP"
+    FMXX_BIMP = "FMXX.BIMP"
 
     @classmethod
     def from_int(cls, value: int) -> Dataset:
@@ -980,6 +988,8 @@ class Dataset(StrEnum):
             return Dataset.XHKF_OMDD
         if value == 56:
             return Dataset.XLON_GTP
+        if value == 57:
+            return Dataset.FMXX_BIMP
         raise ValueError(f"Integer value {value} does not correspond with any Dataset variant")
 
     def to_int(self) -> int:
@@ -1098,6 +1108,8 @@ class Dataset(StrEnum):
             return 55
         if self == Dataset.XLON_GTP:
             return 56
+        if self == Dataset.FMXX_BIMP:
+            return 57
         raise ValueError("Invalid Dataset")
 
     @property
@@ -1217,6 +1229,8 @@ class Dataset(StrEnum):
             return "HKEX Orion Derivatives Market (Unreleased)"
         if self == Dataset.XLON_GTP:
             return "LSE Group Ticker Plant (Unreleased)"
+        if self == Dataset.FMXX_BIMP:
+            return "FMX Futures Binary Market Data Protocol (Unreleased)"
         raise ValueError("Unexpected Dataset value")
 
 
@@ -1637,6 +1651,8 @@ class Publisher(StrEnum):
     XHKG_OMDC_XOFF = "XHKG.OMDC.XOFF"
     XHKF_OMDD_XOFF = "XHKF.OMDD.XOFF"
     XLON_GTP_XLON = "XLON.GTP.XLON"
+    FMXX_BIMP_FMXX = "FMXX.BIMP.FMXX"
+    FMXX_BIMP_XOFF = "FMXX.BIMP.XOFF"
 
     @classmethod
     def from_int(cls, value: int) -> Publisher:
@@ -1959,6 +1975,10 @@ class Publisher(StrEnum):
             return Publisher.XHKF_OMDD_XOFF
         if value == 158:
             return Publisher.XLON_GTP_XLON
+        if value == 159:
+            return Publisher.FMXX_BIMP_FMXX
+        if value == 160:
+            return Publisher.FMXX_BIMP_XOFF
         raise ValueError(f"Integer value {value} does not correspond with any Publisher variant")
 
     def to_int(self) -> int:
@@ -2281,6 +2301,10 @@ class Publisher(StrEnum):
             return 157
         if self == Publisher.XLON_GTP_XLON:
             return 158
+        if self == Publisher.FMXX_BIMP_FMXX:
+            return 159
+        if self == Publisher.FMXX_BIMP_XOFF:
+            return 160
         raise ValueError("Invalid Publisher")
 
     @property
@@ -2604,6 +2628,10 @@ class Publisher(StrEnum):
             return Venue.XOFF
         if self == Publisher.XLON_GTP_XLON:
             return Venue.XLON
+        if self == Publisher.FMXX_BIMP_FMXX:
+            return Venue.FMXX
+        if self == Publisher.FMXX_BIMP_XOFF:
+            return Venue.XOFF
         raise ValueError("Unexpected Publisher value")
 
     @property
@@ -2927,6 +2955,10 @@ class Publisher(StrEnum):
             return Dataset.XHKF_OMDD
         if self == Publisher.XLON_GTP_XLON:
             return Dataset.XLON_GTP
+        if self == Publisher.FMXX_BIMP_FMXX:
+            return Dataset.FMXX_BIMP
+        if self == Publisher.FMXX_BIMP_XOFF:
+            return Dataset.FMXX_BIMP
         raise ValueError("Unexpected Publisher value")
 
     @property
@@ -3250,4 +3282,8 @@ class Publisher(StrEnum):
             return "HKEX - Hong Kong Futures Exchange - Off-Market Trades (Unreleased)"
         if self == Publisher.XLON_GTP_XLON:
             return "LSE - London Stock Exchange (Unreleased)"
+        if self == Publisher.FMXX_BIMP_FMXX:
+            return "FMX Futures Exchange (Unreleased)"
+        if self == Publisher.FMXX_BIMP_XOFF:
+            return "FMX Futures Exchange - Off-Market Trades (Unreleased)"
         raise ValueError("Unexpected Publisher value")
