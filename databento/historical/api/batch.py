@@ -561,6 +561,7 @@ class BatchHttpAPI(BentoHttpAPI):
                     auth=HTTPBasicAuth(username=self._key, password=""),
                     allow_redirects=True,
                     stream=True,
+                    timeout=(self.TIMEOUT, self.TIMEOUT),
                 ) as response:
                     check_http_error(response)
                     if "Range" in headers and response.status_code != 206:
@@ -662,6 +663,7 @@ class BatchHttpAPI(BentoHttpAPI):
                     auth=HTTPBasicAuth(username=self._key, password=""),
                     allow_redirects=True,
                     stream=True,
+                    timeout=(self.TIMEOUT, self.TIMEOUT),
                 ) as response:
                     check_http_error(response)
                     with open(output_path, mode="wb") as f:

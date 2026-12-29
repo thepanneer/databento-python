@@ -234,6 +234,7 @@ def test_batch_download_single_file_sends_expected_request(
     assert call["allow_redirects"]
     assert call["headers"]["accept"] == "application/json"
     assert call["stream"]
+    assert call["timeout"] == (historical_client.batch.TIMEOUT, historical_client.batch.TIMEOUT)
     assert call["url"] == f"localhost:442/v0/batch/download/TESTUSER/{job_id}/{filename}"
 
 
@@ -504,6 +505,7 @@ def test_batch_download_all_files(
     assert call["allow_redirects"]
     assert call["headers"]["accept"] == "application/json"
     assert call["stream"]
+    assert call["timeout"] == (historical_client.batch.TIMEOUT, historical_client.batch.TIMEOUT)
     assert call["url"] == "https://localhost/v0/batch.download"
     assert call["params"] == {"job_id": job_id}
 
@@ -570,6 +572,7 @@ async def test_batch_download_all_files_async(
     assert call["allow_redirects"]
     assert call["headers"]["accept"] == "application/json"
     assert call["stream"]
+    assert call["timeout"] == (historical_client.batch.TIMEOUT, historical_client.batch.TIMEOUT)
     assert call["url"] == "https://localhost/v0/batch.download"
     assert call["params"] == {"job_id": job_id}
 

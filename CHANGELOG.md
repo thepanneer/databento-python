@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.95.0 - TBD
+
+#### Bug fixes
+- Fixed `batch.download()` and `batch.download_async()` waiting indefinitely when a
+  download connection stalls. Batch file downloads now use the same connect and read
+  timeouts as other historical requests, so a stalled download is retried
+
 ## 0.94.0 - 2026-12-22
 
 #### Enhancements
