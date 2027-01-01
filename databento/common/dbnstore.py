@@ -1235,10 +1235,20 @@ class DBNStore:
             If path exists.
         PermissionError
             If path is not writable.
+        ValueError
+            If path refers to the source file of this store.
 
         """
         compression = validate_maybe_enum(compression, Compression, "compression")
         file_path = validate_file_write_path(path, "path", exist_ok=mode == "w")
+
+        if (
+            isinstance(self._data_source, FileDataSource)
+            and file_path.exists()
+            and self._data_source.path.exists()
+            and self._data_source.path.samefile(file_path)
+        ):
+            raise ValueError("The input file cannot be the same as the output file.")
 
         writer: IO[bytes]
         if compression is None or compression == self.compression:
